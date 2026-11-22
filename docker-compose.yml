@@ -1,0 +1,9 @@
+services:
+  ss14:
+    image: git.vojtajanda.eu/111vojta/starlight:latest
+    container_name: ss14-server
+    restart: unless-stopped
+    ports:
+      - "1212:1212"
+    volumes:
+      - ./ss14-data:/data
