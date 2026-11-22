@@ -4,6 +4,17 @@ services:
     container_name: ss14-server
     restart: unless-stopped
     ports:
-      - "1212:1212"
+      - "1212:1212/udp"
+      - "1212:1212/tcp"
+      
     volumes:
-      - ./ss14-data:/data
+      - ./data:/data
+      - ./server_config.toml:/server/server_config.toml
+    
+    environment:
+      DOTNET_TieredPGO: "1"
+      DOTNET_TC_QuickJitForLoops: "1"
+      DOTNET_ReadyToRun: "0"
+      ROBUST_NUMERICS_AVX: "true"
+
+      
