@@ -1,6 +1,6 @@
 services:
   ss14:
-    image: git.vojtajanda.eu/111vojta/starlight:latest
+    image: ss14-server:amd64
     container_name: ss14-server
     restart: unless-stopped
     ports:
