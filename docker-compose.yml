@@ -1,6 +1,6 @@
 services:
   ss14:
-    image: ss14-server:amd64
+    image: ss14-server:latest
     container_name: ss14-server
     restart: unless-stopped
     stdin_open: true
