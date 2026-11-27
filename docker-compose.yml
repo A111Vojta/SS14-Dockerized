@@ -3,6 +3,8 @@ services:
     image: ss14-server:amd64
     container_name: ss14-server
     restart: unless-stopped
+    stdin_open: true
+    tty: true
     ports:
       - "1212:1212/udp"
       - "1212:1212/tcp"
