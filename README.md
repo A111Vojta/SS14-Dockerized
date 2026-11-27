@@ -26,7 +26,7 @@ Now your repository is ready for compiling!
 Now that your repository is ready, we can start compiling the sourcecode. SS14 has its own packager, so you dont have to tinker around with it too much.
 
 > [!WARNING]
-> Make sure you have at least `.NET SDK 10`, or you will not be able to compile the server!
+> Make sure you have at least `.NET SDK 10` (or older versions for older servers), or you will not be able to compile the server!
 
 First, you need to compile the packager.
 
@@ -56,6 +56,9 @@ Now that you have your server zip, we can start dockerizing!
 First, unzip the server.
 
 Next, copy the `Dockerfile` into the folder containing the `Robust.Server` executable.
+
+> [!WARNING]
+> Ensure the server you are trying to dockerize actually uses .NET Runtime 10. For newer SS14 servers, you shouldnt need to do this. But if your server uses a different versions, edit the `Dockerfile` and edit the `FROM mcr.microsoft.com/dotnet/runtime:10.0` to reflect it.
 
 Now, tell docker to build the image:
 
